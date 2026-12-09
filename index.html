@@ -10,141 +10,110 @@
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{
- margin:0;
- font-family:Georgia,serif;
- text-align:center;
+ margin:0;text-align:center;font-family:Georgia,serif;
  color:#fff0ce;
- background:linear-gradient(160deg,#390512,#681d35);
+ background:linear-gradient(145deg,#26020c,#681d35,#390512);
 }
 body:before{
- content:"";
- position:fixed;
- inset:7px;
- border:2px solid #d8b66c;
- pointer-events:none;
- z-index:20;
+ content:"";position:fixed;inset:7px;
+ border:2px solid #d8b66c;pointer-events:none;z-index:100;
 }
 .gold{color:#f3d58b}
 .om{font-size:55px;color:#f3d58b}
-h1{
- color:#f5dda0;
- font-size:clamp(38px,9vw,65px);
- font-weight:normal;
- font-style:italic;
-}
+h1{color:#f5dda0;font-size:clamp(38px,9vw,65px);font-weight:normal;font-style:italic}
 h2{color:#8c3445;font-weight:normal}
 p{line-height:2}
-.line{
- width:150px;
- height:1px;
- background:#d8b66c;
- margin:20px auto;
-}
+.line{width:150px;height:1px;background:#d8b66c;margin:20px auto}
 button{
- background:#e6ca86;
- color:#48101b;
- border:1px solid white;
- padding:13px 25px;
- margin:15px;
- cursor:pointer;
- font-size:14px;
+ background:linear-gradient(#f5e5b5,#c7a45c);
+ color:#48101b;border:1px solid white;
+ padding:14px 28px;margin:15px;cursor:pointer;font-size:14px;
 }
+header{padding:18px;color:#f5dda0;border-bottom:1px solid #d8b66c;letter-spacing:3px}
 .hero{
- min-height:90vh;
- display:flex;
- flex-direction:column;
- justify-content:center;
- align-items:center;
- padding:25px;
+ min-height:90vh;display:flex;flex-direction:column;
+ justify-content:center;align-items:center;padding:25px;
 }
-.section{
- max-width:700px;
- margin:30px auto;
- padding:25px 18px;
-}
+.section{max-width:720px;margin:30px auto;padding:25px 18px}
 .card{
- background:#fff3d9;
- color:#5c1724;
- border:2px solid #d8b66c;
- outline:1px solid #d8b66c;
- outline-offset:4px;
+ background:#fff3d9;color:#5c1724;
+ border:2px solid #d8b66c;outline:1px solid #d8b66c;outline-offset:4px;
 }
-.grid{
- display:grid;
- grid-template-columns:1fr 1fr;
- gap:12px;
-}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .item{
- background:#fff9ed;
- border:1px solid #d8b66c;
- padding:15px 8px;
- color:#642132;
- line-height:1.8;
-}
-header{
- padding:18px;
- color:#f5dda0;
- border-bottom:1px solid #d8b66c;
- letter-spacing:3px;
+ background:#fff9ed;border:1px solid #d8b66c;
+ padding:15px 8px;color:#642132;line-height:1.8;
 }
 footer{padding:35px;color:#f3dca7}
 
-/* Scratch cover */
+/* Scratch opening */
 #scratchScreen{
- position:fixed;
- inset:0;
- z-index:50;
- background:linear-gradient(160deg,#390512,#681d35);
- display:flex;
- align-items:center;
- justify-content:center;
- padding:20px;
+ position:fixed;inset:0;z-index:200;
+ background:linear-gradient(145deg,#26020c,#681d35);
+ display:flex;align-items:center;justify-content:center;padding:20px;
 }
 .envelope{
- width:100%;
- max-width:400px;
- padding:25px 15px;
+ width:100%;max-width:400px;padding:25px 15px;
  border:2px solid #d8b66c;
  background:linear-gradient(145deg,#5b1025,#30030e);
 }
-.scratch{
- position:relative;
- height:200px;
- margin:20px 0;
- background:#fff1d2;
- color:#721d32;
-}
-#canvas{
- position:absolute;
- inset:0;
- width:100%;
- height:100%;
- touch-action:none;
-}
+.scratch{position:relative;height:200px;margin:20px 0;background:#fff1d2;color:#721d32}
+#canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
 .small{font-size:13px;color:#f3dca7}
 
-/* Invitation initially hidden */
-#mainPage{display:none}
-#invitationPage{display:none}
+/* Page switching */
+#mainPage,#invitationPage{display:none}
 #invitationPage .section{scroll-margin-top:10px}
+
+/* Falling rose petals */
+#petalLayer{
+ position:fixed;inset:0;overflow:hidden;
+ pointer-events:none;z-index:150;
+}
+.petal{
+ position:absolute;top:-45px;
+ color:#f5a0ad;
+ text-shadow:0 1px 5px #650d27;
+ animation:fall linear forwards;
+}
+@keyframes fall{
+ 0%{transform:translate3d(0,-30px,0) rotate(0deg);opacity:0}
+ 10%{opacity:.95}
+ 100%{transform:translate3d(var(--drift),110vh,0) rotate(650deg);opacity:.15}
+}
+
+/* Traditional wedding side decoration */
+.sideDecor{
+ position:fixed;top:35%;z-index:5;
+ color:#e9c77d;font-size:25px;line-height:1.8;
+ text-shadow:0 0 10px #d7a34a;
+ pointer-events:none;
+}
+.sideLeft{left:9px}
+.sideRight{right:9px}
 
 @media(max-width:500px){
  .section{margin:25px 15px}
  .grid{grid-template-columns:1fr 1fr}
+ .sideDecor{font-size:19px}
 }
 </style>
 </head>
 
 <body>
 
-<!-- SCRATCH OPENING -->
+<div id="petalLayer"></div>
+
+<div class="sideDecor sideLeft">❋<br>♬<br>❋</div>
+<div class="sideDecor sideRight">❋<br>♬<br>❋</div>
+
+<!-- SCRATCH COVER -->
 <div id="scratchScreen">
  <div class="envelope">
   <div class="gold">॥ श्री गणेशाय नमः ॥</div>
   <div class="om">ॐ</div>
   <p class="gold">सस्नेह निमंत्रण</p>
   <h2 style="color:#f3d58b">भाविका & महेश</h2>
-
   <div class="scratch">
    <div style="padding:55px 5px">
     <h2>शुभविवाह</h2>
@@ -152,172 +121,137 @@ footer{padding:35px;color:#f3dca7}
    </div>
    <canvas id="canvas"></canvas>
   </div>
-
   <p class="small">बोटाने सोनेरी आवरण Scratch करा</p>
  </div>
 </div>
 
-<!-- SONG: MP3 upload केल्यानंतर wedding-song.mp3 नाव द्या -->
-<audio id="song" src="wedding-song.mp3" loop></audio>
+<!-- SONG FILE: makhamali.mp3 -->
+<audio id="song" src="makhamali.mp3" preload="auto" loop></audio>
 
 <!-- MAIN COVER -->
 <div id="mainPage">
-
-<header>BHAVIKA & MAHESH</header>
-
-<section class="hero">
- <div class="gold">॥ श्री गणेशाय नमः ॥</div>
- <div class="om">ॐ</div>
- <p>सस्नेह निमंत्रण</p>
-
- <h1>भाविका & महेश</h1>
-
- <div class="line"></div>
-
- <p>
- शनिवार, १९ डिसेंबर २०२६<br>
- सायंकाळी ६:०५ वाजता
- </p>
-
- <button onclick="openInvitation()">
- VIEW INVITATION
- </button>
-</section>
-
+ <header>BHAVIKA & MAHESH</header>
+ <section class="hero">
+  <div class="gold">॥ श्री गणेशाय नमः ॥</div>
+  <div class="om">ॐ</div>
+  <p>सस्नेह निमंत्रण</p>
+  <h1>भाविका & महेश</h1>
+  <div class="line"></div>
+  <p>शनिवार, १९ डिसेंबर २०२६<br>सायंकाळी ६:०५ वाजता</p>
+  <button onclick="openInvitation()">VIEW INVITATION</button>
+ </section>
 </div>
 
-<!-- INVITATION PAGE -->
+<!-- INVITATION ONLY -->
 <div id="invitationPage">
+ <header>॥ शुभविवाह निमंत्रण ॥</header>
 
-<header>॥ शुभविवाह निमंत्रण ॥</header>
-
-<section class="section card">
-
- <h2>॥ शुभविवाह ॥</h2>
- <div class="line"></div>
-
- <div class="grid">
-
-  <div class="item">
-   <h2>चि. सौ. कां. भाविका</h2>
-   श्री. सुनील वसंत भोसले<br>
-   व कै. सौ. पुष्पा सुनील भोसले<br>
-   यांची ज्येष्ठ कन्या
+ <section class="section card">
+  <h2>॥ शुभविवाह ॥</h2>
+  <div class="line"></div>
+  <div class="grid">
+   <div class="item">
+    <h2>चि. सौ. कां. भाविका</h2>
+    श्री. सुनील वसंत भोसले<br>
+    व कै. सौ. पुष्पा सुनील भोसले<br>
+    यांची ज्येष्ठ कन्या
+   </div>
+   <div class="item">
+    <h2>चि. महेश</h2>
+    श्री. मारुती दामू शेटके<br>
+    व सौ. वंदना मारुती शेटके<br>
+    यांचा कनिष्ठ पुत्र
+   </div>
   </div>
+  <p>
+   श्री. वसंत कृष्णा भोसले<br>
+   व सौ. सुलोचना वसंत भोसले<br>
+   यांच्या आशीर्वादाने
+  </p>
+ </section>
 
-  <div class="item">
-   <h2>चि. महेश</h2>
-   श्री. मारुती दामू शेटके<br>
-   व सौ. वंदना मारुती शेटके<br>
-   यांचा कनिष्ठ पुत्र
+ <section class="section">
+  <div class="grid">
+   <div class="item">
+    <h3>हळदी समारंभ</h3>
+    शुक्रवार<br>१८ डिसेंबर २०२६<br>दुपारी १२ वाजता
+   </div>
+   <div class="item">
+    <h3>शुभविवाह</h3>
+    शनिवार<br>१९ डिसेंबर २०२६<br>सायं. ६:०५ वाजता
+   </div>
   </div>
+ </section>
 
- </div>
+ <section class="section card">
+  <h2>हळदी समारंभाचे ठिकाण</h2>
+  <p>
+   छत्रपती शिवाजी महाराज चौक<br>
+   कुळगाव, बदलापूर (पूर्व), जि. ठाणे
+  </p>
+  <div class="line"></div>
+  <h2>विवाहस्थळ</h2>
+  <h3>मुंडे माऊंट व्ह्यू लॉन - 1</h3>
+  <p>
+   S. No. 38, 1/2, कासगाव व्हिलेज,<br>
+   बदलापूर-कर्जत रोड,<br>
+   बदलापूर (पूर्व)
+  </p>
+  <a target="_blank" href="https://www.google.com/maps/search/?api=1&query=Munde+Mount+View+Lawn+Badlapur">
+   <button>GET DIRECTIONS</button>
+  </a>
+ </section>
 
- <p>
- श्री. वसंत कृष्णा भोसले<br>
- व सौ. सुलोचना वसंत भोसले<br>
- यांच्या आशीर्वादाने
- </p>
+ <section class="section card">
+  <h2>सस्नेह निमंत्रक</h2>
+  <p>भोसले परिवार<br>शेटके परिवार</p>
+  <div class="line"></div>
+  <h2>भाविका & महेश</h2>
+  <p>आपल्या शुभाशीर्वादाची अपेक्षा</p>
+ </section>
 
-</section>
-
-<section class="section">
-
- <div class="grid">
-
-  <div class="item">
-   <h3>हळदी समारंभ</h3>
-   शुक्रवार<br>
-   १८ डिसेंबर २०२६<br>
-   दुपारी १२ वाजता
-  </div>
-
-  <div class="item">
-   <h3>शुभविवाह</h3>
-   शनिवार<br>
-   १९ डिसेंबर २०२६<br>
-   सायं. ६:०५ वाजता
-  </div>
-
- </div>
-
-</section>
-
-<section class="section card">
-
- <h2>हळदी समारंभाचे ठिकाण</h2>
-
- <p>
- छत्रपती शिवाजी महाराज चौक<br>
- कुळगाव, बदलापूर (पूर्व), जि. ठाणे
- </p>
-
- <div class="line"></div>
-
- <h2>विवाहस्थळ</h2>
-
- <h3>मुंडे माऊंट व्ह्यू लॉन - 1</h3>
-
- <p>
- S. No. 38, 1/2, कासगाव व्हिलेज,<br>
- बदलापूर-कर्जत रोड,<br>
- बदलापूर (पूर्व)
- </p>
-
- <a target="_blank"
- href="https://www.google.com/maps/search/?api=1&query=Munde+Mount+View+Lawn+Badlapur">
- <button>GET DIRECTIONS</button>
- </a>
-
-</section>
-
-<section class="section card">
-
- <h2>सस्नेह निमंत्रक</h2>
-
- <p>
- भोसले परिवार<br>
- शेटके परिवार
- </p>
-
- <div class="line"></div>
-
- <h2>भाविका & महेश</h2>
-
- <p>आपल्या शुभाशीर्वादाची अपेक्षा</p>
-
-</section>
-
-<footer>॥ शुभमंगल सावधान ॥</footer>
-
+ <footer>॥ शुभमंगल सावधान ॥</footer>
 </div>
 
 <script>
+/* Falling petals */
+const petalLayer=document.getElementById("petalLayer");
+const petalSymbols=["🌹","🌸","🌺","❀","✿"];
+
+function createPetal(){
+ const p=document.createElement("span");
+ p.className="petal";
+ p.textContent=petalSymbols[Math.floor(Math.random()*petalSymbols.length)];
+ p.style.left=Math.random()*100+"%";
+ p.style.fontSize=(13+Math.random()*15)+"px";
+ p.style.setProperty("--drift",(Math.random()*180-90)+"px");
+ p.style.animationDuration=(6+Math.random()*7)+"s";
+ petalLayer.appendChild(p);
+ setTimeout(()=>p.remove(),14000);
+}
+setInterval(createPetal,350);
+
+/* Scratch canvas */
 const canvas=document.getElementById("canvas");
 const ctx=canvas.getContext("2d");
 const scratchScreen=document.getElementById("scratchScreen");
+const mainPage=document.getElementById("mainPage");
+const invitationPage=document.getElementById("invitationPage");
 const song=document.getElementById("song");
 
-let drawing=false;
-let started=false;
-let opened=false;
+let drawing=false,started=false,scratchFinished=false;
 
 function setup(){
  const r=canvas.getBoundingClientRect();
  const d=window.devicePixelRatio||1;
-
  canvas.width=r.width*d;
  canvas.height=r.height*d;
  ctx.setTransform(d,0,0,d,0,0);
-
  const g=ctx.createLinearGradient(0,0,r.width,r.height);
  g.addColorStop(0,"#f8e8bd");
  g.addColorStop(1,"#bd9149");
-
  ctx.fillStyle=g;
  ctx.fillRect(0,0,r.width,r.height);
-
  ctx.fillStyle="#70451d";
  ctx.textAlign="center";
  ctx.font="16px Georgia";
@@ -325,10 +259,8 @@ function setup(){
 }
 
 function scratch(e){
- if(!drawing)return;
-
+ if(!drawing||scratchFinished)return;
  const r=canvas.getBoundingClientRect();
-
  ctx.globalCompositeOperation="destination-out";
  ctx.beginPath();
  ctx.arc(e.clientX-r.left,e.clientY-r.top,25,0,Math.PI*2);
@@ -338,24 +270,20 @@ function scratch(e){
   started=true;
   song.play().catch(()=>{});
  }
-
  checkScratch();
 }
 
 function checkScratch(){
- const data=ctx.getImageData(
-  0,0,canvas.width,canvas.height
- ).data;
-
+ const data=ctx.getImageData(0,0,canvas.width,canvas.height).data;
  let clear=0;
-
  for(let i=3;i<data.length;i+=32){
   if(data[i]===0)clear++;
  }
-
  if(clear/(data.length/32)>.38){
+  scratchFinished=true;
   scratchScreen.style.display="none";
-  document.getElementById("mainPage").style.display="block";
+  mainPage.style.display="block";
+  window.scrollTo(0,0);
  }
 }
 
@@ -364,20 +292,18 @@ canvas.addEventListener("pointerdown",e=>{
  canvas.setPointerCapture(e.pointerId);
  scratch(e);
 });
-
 canvas.addEventListener("pointermove",scratch);
 canvas.addEventListener("pointerup",()=>drawing=false);
 canvas.addEventListener("pointercancel",()=>drawing=false);
 
 function openInvitation(){
- document.getElementById("mainPage").style.display="none";
- document.getElementById("invitationPage").style.display="block";
+ mainPage.style.display="none";
+ invitationPage.style.display="block";
  window.scrollTo(0,0);
 }
 
 window.addEventListener("load",setup);
 window.addEventListener("resize",setup);
 </script>
-
 </body>
 </html>
