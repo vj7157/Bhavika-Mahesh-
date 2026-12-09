@@ -17,7 +17,7 @@ body{
 }
 body:before{
  content:"";position:fixed;inset:7px;
- border:2px solid #d8b66c;pointer-events:none;z-index:100;
+ border:2px solid #d8b66c;pointer-events:none;z-index:110;
 }
 .gold{color:#f3d58b}
 .om{font-size:55px;color:#f3d58b}
@@ -51,7 +51,7 @@ header{
 }
 footer{padding:35px;color:#f3dca7}
 
-/* Scratch opening */
+/* Scratch cover */
 #scratchScreen{
  position:fixed;inset:0;z-index:200;
  background:linear-gradient(145deg,#26020c,#681d35);
@@ -73,20 +73,19 @@ footer{padding:35px;color:#f3dca7}
 }
 .small{font-size:13px;color:#f3dca7}
 
-/* Pages */
+/* Page switching */
 #mainPage,#invitationPage{display:none}
 
-/* Rose Gold falling rose petals */
+/* Rose Gold rose petals */
 #petalLayer{
  position:fixed;inset:0;overflow:hidden;
- pointer-events:none;z-index:150;
+ pointer-events:none;z-index:105;
 }
 .petal{
- position:absolute;
- top:-35px;
+ position:absolute;top:-35px;
  width:15px;height:23px;
  border-radius:85% 10% 85% 10%;
- background:linear-gradient(135deg,#f3c4b8 0%,#c47b83 45%,#a75d6b 75%,#f0c1a9 100%);
+ background:linear-gradient(135deg,#f3c4b8,#c47b83 45%,#a75d6b 75%,#f0c1a9);
  box-shadow:inset 1px 1px 3px #ffe2d5,0 1px 5px #5c1724;
  animation:fall linear forwards;
 }
@@ -96,96 +95,107 @@ footer{padding:35px;color:#f3dca7}
  100%{transform:translate3d(var(--drift),110vh,0) rotate(650deg);opacity:.12}
 }
 
-/* Shehnai and Chaughada decorations */
-.musicDecor{
- position:fixed;top:27%;z-index:5;
- width:65px;display:flex;flex-direction:column;
- align-items:center;gap:22px;
+/* Full-height wedding border on every page */
+.wedding-border{
+ position:fixed;
+ top:8px;bottom:8px;
+ width:45px;
+ z-index:120;
  pointer-events:none;
- filter:drop-shadow(0 0 7px #d8a84e);
+ display:flex;
+ flex-direction:column;
+ justify-content:space-around;
+ align-items:center;
+ border:1px solid #d8b66c;
+ background:linear-gradient(180deg,#6e283b55,#d8b66c18,#6e283b55);
 }
-.musicLeft{left:7px}
-.musicRight{right:7px}
+.left-border{left:7px}
+.right-border{right:7px}
 
-.shehnai{
- width:10px;height:88px;position:relative;
- border-radius:8px;
+.border-flower{
+ color:#f0d18b;
+ font-size:22px;
+ text-shadow:0 0 8px #d8a84e;
+}
+.border-shehnai{
+ width:9px;height:53px;
+ position:relative;
  transform:rotate(-28deg);
- background:linear-gradient(90deg,#81501d,#ffe3a0,#9b6425);
+ border-radius:8px;
  border:1px solid #f5d98c;
+ background:linear-gradient(90deg,#81501d,#ffe3a0,#9b6425);
 }
-.shehnai:before{
- content:"";position:absolute;top:-12px;left:-5px;
- width:18px;height:15px;border-radius:50%;
- border:2px solid #f5d98c;background:#8c5b24;
+.border-shehnai:before{
+ content:"";position:absolute;top:-7px;left:-4px;
+ width:15px;height:10px;border-radius:50%;
+ border:1px solid #f5d98c;background:#8c5b24;
 }
-.shehnai:after{
- content:"";position:absolute;bottom:-13px;left:-12px;
- width:32px;height:17px;border-radius:50%;
+.border-shehnai:after{
+ content:"";position:absolute;bottom:-8px;left:-7px;
+ width:22px;height:12px;border-radius:50%;
  background:linear-gradient(#f9df91,#9d6929);
  border:1px solid #f5d98c;
 }
-.shehnai span{
- position:absolute;left:-2px;right:-2px;
- height:3px;background:#f8df9a;
-}
-.shehnai span:nth-child(1){top:17px}
-.shehnai span:nth-child(2){top:32px}
-.shehnai span:nth-child(3){top:47px}
-.shehnai span:nth-child(4){top:62px}
-
-.dhol{
- width:48px;height:35px;
- border:3px solid #e8c477;border-radius:12px;
- transform:rotate(-12deg);
+.border-dhol{
+ width:31px;height:24px;
+ border:2px solid #e8c477;border-radius:9px;
  background:linear-gradient(90deg,#7c3c20,#d69a4c,#7c3c20);
  position:relative;
 }
-.dhol:before,.dhol:after{
+.border-dhol:before,.border-dhol:after{
  content:"";position:absolute;top:2px;
- width:9px;height:24px;border:2px solid #f8dfa0;
+ width:6px;height:16px;border:1px solid #f8dfa0;
  border-radius:50%;
 }
-.dhol:before{left:-5px}
-.dhol:after{right:-5px}
-.musicNote{font-size:25px;color:#f5d98c}
+.border-dhol:before{left:-4px}
+.border-dhol:after{right:-4px}
 
 @media(max-width:500px){
- .section{margin:25px 15px}
+ .section{margin:25px 35px}
  .grid{grid-template-columns:1fr 1fr}
- .musicDecor{width:38px;opacity:.85}
- .musicLeft{left:2px}
- .musicRight{right:2px}
- .shehnai{transform:scale(.75) rotate(-28deg)}
- .dhol{transform:scale(.75) rotate(-12deg)}
+ .wedding-border{width:27px}
+ .border-flower{font-size:16px}
+ .border-shehnai{transform:scale(.75) rotate(-28deg)}
+ .border-dhol{transform:scale(.75)}
+ .left-border{left:5px}
+ .right-border{right:5px}
 }
 </style>
 </head>
 
 <body>
 
+<!-- Rose Gold petals -->
 <div id="petalLayer"></div>
 
-<!-- Shehnai and Chaughada theme: visual only -->
-<div class="musicDecor musicLeft">
- <div class="musicNote">❋</div>
- <div class="shehnai">
-  <span></span><span></span><span></span><span></span>
- </div>
- <div class="dhol"></div>
- <div class="musicNote">❋</div>
+<!-- Wedding border: stays visible on all pages -->
+<div class="wedding-border left-border">
+ <span class="border-flower">✿</span>
+ <div class="border-shehnai"></div>
+ <div class="border-dhol"></div>
+ <span class="border-flower">❋</span>
+ <div class="border-shehnai"></div>
+ <div class="border-dhol"></div>
+ <span class="border-flower">✿</span>
+ <div class="border-shehnai"></div>
+ <div class="border-dhol"></div>
+ <span class="border-flower">❋</span>
 </div>
 
-<div class="musicDecor musicRight">
- <div class="musicNote">❋</div>
- <div class="shehnai">
-  <span></span><span></span><span></span><span></span>
- </div>
- <div class="dhol"></div>
- <div class="musicNote">❋</div>
+<div class="wedding-border right-border">
+ <span class="border-flower">✿</span>
+ <div class="border-shehnai"></div>
+ <div class="border-dhol"></div>
+ <span class="border-flower">❋</span>
+ <div class="border-shehnai"></div>
+ <div class="border-dhol"></div>
+ <span class="border-flower">✿</span>
+ <div class="border-shehnai"></div>
+ <div class="border-dhol"></div>
+ <span class="border-flower">❋</span>
 </div>
 
-<!-- SCRATCH COVER -->
+<!-- Scratch cover -->
 <div id="scratchScreen">
  <div class="envelope">
   <div class="gold">॥ श्री गणेशाय नमः ॥</div>
@@ -203,10 +213,10 @@ footer{padding:35px;color:#f3dca7}
  </div>
 </div>
 
-<!-- SONG FILE -->
-<audio id="song" src="./makhmali.mp3" preload="auto" loop></audio>
+<!-- Song file in repository root: makhmali.mp3 -->
+<audio id="song" src="./makhmali.mp3" preload="auto" loop playsinline></audio>
 
-<!-- MAIN COVER -->
+<!-- Main cover -->
 <div id="mainPage">
  <header>BHAVIKA & MAHESH</header>
  <section class="hero">
@@ -220,7 +230,7 @@ footer{padding:35px;color:#f3dca7}
  </section>
 </div>
 
-<!-- INVITATION PAGE -->
+<!-- Invitation page -->
 <div id="invitationPage">
  <header>॥ शुभविवाह निमंत्रण ॥</header>
 
@@ -318,8 +328,8 @@ const invitationPage=document.getElementById("invitationPage");
 const song=document.getElementById("song");
 
 let drawing=false;
-let started=false;
 let scratchFinished=false;
+let audioStarted=false;
 
 function setup(){
  const r=canvas.getBoundingClientRect();
@@ -340,23 +350,19 @@ function setup(){
  ctx.fillText("SCRATCH HERE",r.width/2,r.height/2);
 }
 
-/* Start music on the user's first scratch touch */
+/* Play song directly from the scratch touch */
 function startSong(){
- if(started)return;
- started=true;
- song.volume=1;
- const playPromise=song.play();
- if(playPromise){
-  playPromise.catch(()=>{
-   started=false;
-  });
- }
+ if(audioStarted)return;
+ audioStarted=true;
+ song.play().catch(()=>{
+  audioStarted=false;
+ });
 }
 
 function scratch(e){
  if(!drawing||scratchFinished)return;
-
  const r=canvas.getBoundingClientRect();
+
  ctx.globalCompositeOperation="destination-out";
  ctx.beginPath();
  ctx.arc(e.clientX-r.left,e.clientY-r.top,25,0,Math.PI*2);
@@ -368,8 +374,7 @@ function scratch(e){
 
 function checkScratch(){
  const data=ctx.getImageData(0,0,canvas.width,canvas.height).data;
- let clear=0;
- let total=0;
+ let clear=0,total=0;
 
  for(let i=3;i<data.length;i+=32){
   total++;
@@ -402,7 +407,6 @@ function openInvitation(){
  window.scrollTo(0,0);
 }
 
-/* Prepare scratch cover */
 window.addEventListener("load",setup);
 </script>
 
