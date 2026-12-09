@@ -13,6 +13,7 @@ body{
  margin:0;text-align:center;font-family:Georgia,serif;
  color:#fff0ce;
  background:linear-gradient(145deg,#26020c,#681d35,#390512);
+ overflow-x:hidden;
 }
 body:before{
  content:"";position:fixed;inset:7px;
@@ -29,7 +30,10 @@ button{
  color:#48101b;border:1px solid white;
  padding:14px 28px;margin:15px;cursor:pointer;font-size:14px;
 }
-header{padding:18px;color:#f5dda0;border-bottom:1px solid #d8b66c;letter-spacing:3px}
+header{
+ padding:18px;color:#f5dda0;
+ border-bottom:1px solid #d8b66c;letter-spacing:3px
+}
 .hero{
  min-height:90vh;display:flex;flex-direction:column;
  justify-content:center;align-items:center;padding:25px;
@@ -37,7 +41,8 @@ header{padding:18px;color:#f5dda0;border-bottom:1px solid #d8b66c;letter-spacing
 .section{max-width:720px;margin:30px auto;padding:25px 18px}
 .card{
  background:#fff3d9;color:#5c1724;
- border:2px solid #d8b66c;outline:1px solid #d8b66c;outline-offset:4px;
+ border:2px solid #d8b66c;
+ outline:1px solid #d8b66c;outline-offset:4px;
 }
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .item{
@@ -56,46 +61,103 @@ footer{padding:35px;color:#f3dca7}
  width:100%;max-width:400px;padding:25px 15px;
  border:2px solid #d8b66c;
  background:linear-gradient(145deg,#5b1025,#30030e);
+ box-shadow:0 0 25px #d8b66c55;
 }
-.scratch{position:relative;height:200px;margin:20px 0;background:#fff1d2;color:#721d32}
-#canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+.scratch{
+ position:relative;height:200px;margin:20px 0;
+ background:#fff1d2;color:#721d32;
+}
+#canvas{
+ position:absolute;inset:0;width:100%;height:100%;
+ touch-action:none;
+}
 .small{font-size:13px;color:#f3dca7}
 
-/* Page switching */
+/* Pages */
 #mainPage,#invitationPage{display:none}
-#invitationPage .section{scroll-margin-top:10px}
 
-/* Falling rose petals */
+/* Rose Gold falling rose petals */
 #petalLayer{
  position:fixed;inset:0;overflow:hidden;
  pointer-events:none;z-index:150;
 }
 .petal{
- position:absolute;top:-45px;
- color:#f5a0ad;
- text-shadow:0 1px 5px #650d27;
+ position:absolute;
+ top:-35px;
+ width:15px;height:23px;
+ border-radius:85% 10% 85% 10%;
+ background:linear-gradient(135deg,#f3c4b8 0%,#c47b83 45%,#a75d6b 75%,#f0c1a9 100%);
+ box-shadow:inset 1px 1px 3px #ffe2d5,0 1px 5px #5c1724;
  animation:fall linear forwards;
 }
 @keyframes fall{
  0%{transform:translate3d(0,-30px,0) rotate(0deg);opacity:0}
  10%{opacity:.95}
- 100%{transform:translate3d(var(--drift),110vh,0) rotate(650deg);opacity:.15}
+ 100%{transform:translate3d(var(--drift),110vh,0) rotate(650deg);opacity:.12}
 }
 
-/* Traditional wedding side decoration */
-.sideDecor{
- position:fixed;top:35%;z-index:5;
- color:#e9c77d;font-size:25px;line-height:1.8;
- text-shadow:0 0 10px #d7a34a;
+/* Shehnai and Chaughada decorations */
+.musicDecor{
+ position:fixed;top:27%;z-index:5;
+ width:65px;display:flex;flex-direction:column;
+ align-items:center;gap:22px;
  pointer-events:none;
+ filter:drop-shadow(0 0 7px #d8a84e);
 }
-.sideLeft{left:9px}
-.sideRight{right:9px}
+.musicLeft{left:7px}
+.musicRight{right:7px}
+
+.shehnai{
+ width:10px;height:88px;position:relative;
+ border-radius:8px;
+ transform:rotate(-28deg);
+ background:linear-gradient(90deg,#81501d,#ffe3a0,#9b6425);
+ border:1px solid #f5d98c;
+}
+.shehnai:before{
+ content:"";position:absolute;top:-12px;left:-5px;
+ width:18px;height:15px;border-radius:50%;
+ border:2px solid #f5d98c;background:#8c5b24;
+}
+.shehnai:after{
+ content:"";position:absolute;bottom:-13px;left:-12px;
+ width:32px;height:17px;border-radius:50%;
+ background:linear-gradient(#f9df91,#9d6929);
+ border:1px solid #f5d98c;
+}
+.shehnai span{
+ position:absolute;left:-2px;right:-2px;
+ height:3px;background:#f8df9a;
+}
+.shehnai span:nth-child(1){top:17px}
+.shehnai span:nth-child(2){top:32px}
+.shehnai span:nth-child(3){top:47px}
+.shehnai span:nth-child(4){top:62px}
+
+.dhol{
+ width:48px;height:35px;
+ border:3px solid #e8c477;border-radius:12px;
+ transform:rotate(-12deg);
+ background:linear-gradient(90deg,#7c3c20,#d69a4c,#7c3c20);
+ position:relative;
+}
+.dhol:before,.dhol:after{
+ content:"";position:absolute;top:2px;
+ width:9px;height:24px;border:2px solid #f8dfa0;
+ border-radius:50%;
+}
+.dhol:before{left:-5px}
+.dhol:after{right:-5px}
+.musicNote{font-size:25px;color:#f5d98c}
 
 @media(max-width:500px){
  .section{margin:25px 15px}
  .grid{grid-template-columns:1fr 1fr}
- .sideDecor{font-size:19px}
+ .musicDecor{width:38px;opacity:.85}
+ .musicLeft{left:2px}
+ .musicRight{right:2px}
+ .shehnai{transform:scale(.75) rotate(-28deg)}
+ .dhol{transform:scale(.75) rotate(-12deg)}
 }
 </style>
 </head>
@@ -104,8 +166,24 @@ footer{padding:35px;color:#f3dca7}
 
 <div id="petalLayer"></div>
 
-<div class="sideDecor sideLeft">❋<br>♬<br>❋</div>
-<div class="sideDecor sideRight">❋<br>♬<br>❋</div>
+<!-- Shehnai and Chaughada theme: visual only -->
+<div class="musicDecor musicLeft">
+ <div class="musicNote">❋</div>
+ <div class="shehnai">
+  <span></span><span></span><span></span><span></span>
+ </div>
+ <div class="dhol"></div>
+ <div class="musicNote">❋</div>
+</div>
+
+<div class="musicDecor musicRight">
+ <div class="musicNote">❋</div>
+ <div class="shehnai">
+  <span></span><span></span><span></span><span></span>
+ </div>
+ <div class="dhol"></div>
+ <div class="musicNote">❋</div>
+</div>
 
 <!-- SCRATCH COVER -->
 <div id="scratchScreen">
@@ -125,8 +203,8 @@ footer{padding:35px;color:#f3dca7}
  </div>
 </div>
 
-<!-- SONG FILE: makhamali.mp3 -->
-<audio id="song" src="makhamali.mp3" preload="auto" loop></audio>
+<!-- SONG FILE -->
+<audio id="song" src="./makhamali.mp3" preload="auto" loop></audio>
 
 <!-- MAIN COVER -->
 <div id="mainPage">
@@ -142,7 +220,7 @@ footer{padding:35px;color:#f3dca7}
  </section>
 </div>
 
-<!-- INVITATION ONLY -->
+<!-- INVITATION PAGE -->
 <div id="invitationPage">
  <header>॥ शुभविवाह निमंत्रण ॥</header>
 
@@ -197,7 +275,8 @@ footer{padding:35px;color:#f3dca7}
    बदलापूर-कर्जत रोड,<br>
    बदलापूर (पूर्व)
   </p>
-  <a target="_blank" href="https://www.google.com/maps/search/?api=1&query=Munde+Mount+View+Lawn+Badlapur">
+  <a target="_blank" rel="noopener"
+   href="https://www.google.com/maps/search/?api=1&query=Munde+Mount+View+Lawn+Badlapur">
    <button>GET DIRECTIONS</button>
   </a>
  </section>
@@ -214,22 +293,21 @@ footer{padding:35px;color:#f3dca7}
 </div>
 
 <script>
-/* Falling petals */
+/* Rose Gold petals */
 const petalLayer=document.getElementById("petalLayer");
-const petalSymbols=["🌹","🌸","🌺","❀","✿"];
 
 function createPetal(){
  const p=document.createElement("span");
  p.className="petal";
- p.textContent=petalSymbols[Math.floor(Math.random()*petalSymbols.length)];
  p.style.left=Math.random()*100+"%";
- p.style.fontSize=(13+Math.random()*15)+"px";
+ p.style.width=(13+Math.random()*5)+"px";
+ p.style.height=(19+Math.random()*6)+"px";
  p.style.setProperty("--drift",(Math.random()*180-90)+"px");
- p.style.animationDuration=(6+Math.random()*7)+"s";
+ p.style.animationDuration=(7+Math.random()*5)+"s";
  petalLayer.appendChild(p);
- setTimeout(()=>p.remove(),14000);
+ setTimeout(()=>p.remove(),13000);
 }
-setInterval(createPetal,350);
+setInterval(createPetal,450);
 
 /* Scratch canvas */
 const canvas=document.getElementById("canvas");
@@ -239,7 +317,9 @@ const mainPage=document.getElementById("mainPage");
 const invitationPage=document.getElementById("invitationPage");
 const song=document.getElementById("song");
 
-let drawing=false,started=false,scratchFinished=false;
+let drawing=false;
+let started=false;
+let scratchFinished=false;
 
 function setup(){
  const r=canvas.getBoundingClientRect();
@@ -247,39 +327,56 @@ function setup(){
  canvas.width=r.width*d;
  canvas.height=r.height*d;
  ctx.setTransform(d,0,0,d,0,0);
+
  const g=ctx.createLinearGradient(0,0,r.width,r.height);
  g.addColorStop(0,"#f8e8bd");
  g.addColorStop(1,"#bd9149");
  ctx.fillStyle=g;
  ctx.fillRect(0,0,r.width,r.height);
+
  ctx.fillStyle="#70451d";
  ctx.textAlign="center";
  ctx.font="16px Georgia";
  ctx.fillText("SCRATCH HERE",r.width/2,r.height/2);
 }
 
+/* Start music on the user's first scratch touch */
+function startSong(){
+ if(started)return;
+ started=true;
+ song.volume=1;
+ const playPromise=song.play();
+ if(playPromise){
+  playPromise.catch(()=>{
+   started=false;
+  });
+ }
+}
+
 function scratch(e){
  if(!drawing||scratchFinished)return;
+
  const r=canvas.getBoundingClientRect();
  ctx.globalCompositeOperation="destination-out";
  ctx.beginPath();
  ctx.arc(e.clientX-r.left,e.clientY-r.top,25,0,Math.PI*2);
  ctx.fill();
 
- if(!started){
-  started=true;
-  song.play().catch(()=>{});
- }
+ startSong();
  checkScratch();
 }
 
 function checkScratch(){
  const data=ctx.getImageData(0,0,canvas.width,canvas.height).data;
  let clear=0;
+ let total=0;
+
  for(let i=3;i<data.length;i+=32){
+  total++;
   if(data[i]===0)clear++;
  }
- if(clear/(data.length/32)>.38){
+
+ if(total>0 && clear/total>.38){
   scratchFinished=true;
   scratchScreen.style.display="none";
   mainPage.style.display="block";
@@ -288,22 +385,26 @@ function checkScratch(){
 }
 
 canvas.addEventListener("pointerdown",e=>{
+ if(scratchFinished)return;
  drawing=true;
  canvas.setPointerCapture(e.pointerId);
+ startSong();
  scratch(e);
 });
 canvas.addEventListener("pointermove",scratch);
 canvas.addEventListener("pointerup",()=>drawing=false);
 canvas.addEventListener("pointercancel",()=>drawing=false);
 
+/* Invitation page only */
 function openInvitation(){
  mainPage.style.display="none";
  invitationPage.style.display="block";
  window.scrollTo(0,0);
 }
 
+/* Prepare scratch cover */
 window.addEventListener("load",setup);
-window.addEventListener("resize",setup);
 </script>
+
 </body>
 </html>
