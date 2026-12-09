@@ -5,193 +5,84 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bhavika & Mahesh Wedding</title>
-
 <style>
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{
- margin:0;text-align:center;font-family:Georgia,serif;
- color:#fff0ce;
- background:linear-gradient(145deg,#26020c,#681d35,#390512);
- overflow-x:hidden;
-}
-body:before{
- content:"";position:fixed;inset:7px;
- border:2px solid #d8b66c;pointer-events:none;z-index:110;
-}
+body{margin:0;text-align:center;font-family:Georgia,serif;color:#fff0ce;background:linear-gradient(145deg,#26020c,#681d35,#390512);overflow-x:hidden}
+body:before{content:"";position:fixed;inset:7px;border:2px solid #d8b66c;pointer-events:none;z-index:110}
 .gold{color:#f3d58b}
 .om{font-size:55px;color:#f3d58b}
 h1{color:#f5dda0;font-size:clamp(38px,9vw,65px);font-weight:normal;font-style:italic}
 h2{color:#8c3445;font-weight:normal}
 p{line-height:2}
 .line{width:150px;height:1px;background:#d8b66c;margin:20px auto}
-button{
- background:linear-gradient(#f5e5b5,#c7a45c);
- color:#48101b;border:1px solid white;
- padding:14px 28px;margin:15px;cursor:pointer;font-size:14px;
-}
-header{
- padding:18px;color:#f5dda0;
- border-bottom:1px solid #d8b66c;letter-spacing:3px
-}
-.hero{
- min-height:90vh;display:flex;flex-direction:column;
- justify-content:center;align-items:center;padding:25px;
-}
+button{background:linear-gradient(#f5e5b5,#c7a45c);color:#48101b;border:1px solid white;padding:14px 28px;margin:15px;cursor:pointer;font-size:14px}
+header{padding:18px;color:#f5dda0;border-bottom:1px solid #d8b66c;letter-spacing:3px}
+.hero{min-height:85vh;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:25px}
 .section{max-width:720px;margin:30px auto;padding:25px 18px}
-.card{
- background:#fff3d9;color:#5c1724;
- border:2px solid #d8b66c;
- outline:1px solid #d8b66c;outline-offset:4px;
-}
+.card{background:#fff3d9;color:#5c1724;border:2px solid #d8b66c;outline:1px solid #d8b66c;outline-offset:4px}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.item{
- background:#fff9ed;border:1px solid #d8b66c;
- padding:15px 8px;color:#642132;line-height:1.8;
-}
+.item{background:#fff9ed;border:1px solid #d8b66c;padding:15px 8px;color:#642132;line-height:1.8}
 footer{padding:35px;color:#f3dca7}
-
-/* Scratch cover */
-#scratchScreen{
- position:fixed;inset:0;z-index:200;
- background:linear-gradient(145deg,#26020c,#681d35);
- display:flex;align-items:center;justify-content:center;padding:20px;
-}
-.envelope{
- width:100%;max-width:400px;padding:25px 15px;
- border:2px solid #d8b66c;
- background:linear-gradient(145deg,#5b1025,#30030e);
- box-shadow:0 0 25px #d8b66c55;
-}
-.scratch{
- position:relative;height:200px;margin:20px 0;
- background:#fff1d2;color:#721d32;
-}
-#canvas{
- position:absolute;inset:0;width:100%;height:100%;
- touch-action:none;
-}
-.small{font-size:13px;color:#f3dca7}
-
-/* Page switching */
 #mainPage,#invitationPage{display:none}
 
-/* Rose Gold rose petals */
-#petalLayer{
- position:fixed;inset:0;overflow:hidden;
- pointer-events:none;z-index:105;
-}
-.petal{
- position:absolute;top:-35px;
- width:15px;height:23px;
- border-radius:85% 10% 85% 10%;
- background:linear-gradient(135deg,#f3c4b8,#c47b83 45%,#a75d6b 75%,#f0c1a9);
- box-shadow:inset 1px 1px 3px #ffe2d5,0 1px 5px #5c1724;
- animation:fall linear forwards;
-}
-@keyframes fall{
- 0%{transform:translate3d(0,-30px,0) rotate(0deg);opacity:0}
- 10%{opacity:.95}
- 100%{transform:translate3d(var(--drift),110vh,0) rotate(650deg);opacity:.12}
-}
+/* Scratch */
+#scratchScreen{position:fixed;inset:0;z-index:200;background:linear-gradient(145deg,#26020c,#681d35);display:flex;align-items:center;justify-content:center;padding:20px}
+.envelope{width:100%;max-width:400px;padding:25px 15px;border:2px solid #d8b66c;background:linear-gradient(145deg,#5b1025,#30030e);box-shadow:0 0 25px #d8b66c55}
+.scratch{position:relative;height:200px;margin:20px 0;background:#fff1d2;color:#721d32}
+#canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+.small{font-size:13px;color:#f3dca7}
 
-/* Full-height wedding border on every page */
-.wedding-border{
- position:fixed;
- top:8px;bottom:8px;
- width:45px;
- z-index:120;
- pointer-events:none;
- display:flex;
- flex-direction:column;
- justify-content:space-around;
- align-items:center;
- border:1px solid #d8b66c;
- background:linear-gradient(180deg,#6e283b55,#d8b66c18,#6e283b55);
-}
-.left-border{left:7px}
-.right-border{right:7px}
+/* Rose Gold petals */
+#petalLayer{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:105}
+.petal{position:absolute;top:-35px;width:15px;height:23px;border-radius:85% 10% 85% 10%;background:linear-gradient(135deg,#f3c4b8,#c47b83 45%,#a75d6b 75%,#f0c1a9);box-shadow:inset 1px 1px 3px #ffe2d5,0 1px 5px #5c1724;animation:fall linear forwards}
+@keyframes fall{0%{transform:translate3d(0,-30px,0) rotate(0deg);opacity:0}10%{opacity:.95}100%{transform:translate3d(var(--drift),110vh,0) rotate(650deg);opacity:.12}}
 
-.border-flower{
- color:#f0d18b;
- font-size:22px;
- text-shadow:0 0 8px #d8a84e;
-}
-.border-shehnai{
- width:9px;height:53px;
- position:relative;
- transform:rotate(-28deg);
- border-radius:8px;
- border:1px solid #f5d98c;
- background:linear-gradient(90deg,#81501d,#ffe3a0,#9b6425);
-}
-.border-shehnai:before{
- content:"";position:absolute;top:-7px;left:-4px;
- width:15px;height:10px;border-radius:50%;
- border:1px solid #f5d98c;background:#8c5b24;
-}
-.border-shehnai:after{
- content:"";position:absolute;bottom:-8px;left:-7px;
- width:22px;height:12px;border-radius:50%;
- background:linear-gradient(#f9df91,#9d6929);
- border:1px solid #f5d98c;
-}
-.border-dhol{
- width:31px;height:24px;
- border:2px solid #e8c477;border-radius:9px;
- background:linear-gradient(90deg,#7c3c20,#d69a4c,#7c3c20);
- position:relative;
-}
-.border-dhol:before,.border-dhol:after{
- content:"";position:absolute;top:2px;
- width:6px;height:16px;border:1px solid #f8dfa0;
- border-radius:50%;
-}
-.border-dhol:before{left:-4px}
-.border-dhol:after{right:-4px}
+/* Shehnai Chaughada border */
+.wedding-border{position:fixed;top:8px;bottom:8px;width:40px;z-index:120;pointer-events:none;display:flex;flex-direction:column;justify-content:space-around;align-items:center;border:1px solid #d8b66c;background:linear-gradient(180deg,#6e283b55,#d8b66c18,#6e283b55)}
+.left-border{left:7px}.right-border{right:7px}
+.border-flower{color:#f0d18b;font-size:20px;text-shadow:0 0 8px #d8a84e}
+.border-shehnai{width:9px;height:48px;position:relative;transform:rotate(-28deg);border-radius:8px;border:1px solid #f5d98c;background:linear-gradient(90deg,#81501d,#ffe3a0,#9b6425)}
+.border-shehnai:after{content:"";position:absolute;bottom:-7px;left:-7px;width:22px;height:12px;border-radius:50%;background:linear-gradient(#f9df91,#9d6929);border:1px solid #f5d98c}
+.border-dhol{width:29px;height:22px;border:2px solid #e8c477;border-radius:9px;background:linear-gradient(90deg,#7c3c20,#d69a4c,#7c3c20)}
 
+/* Countdown photo background */
+.countdown{position:relative;max-width:900px;margin:30px auto;min-height:340px;padding:35px 50px;border:3px double #e6c477;background:linear-gradient(90deg,rgba(48,3,16,.5),rgba(48,3,16,.35)),url("./wedding-procession.jpg") center/cover no-repeat;display:flex;flex-direction:column;justify-content:center;align-items:center}
+.countdown h2{color:#fff0c9;text-shadow:0 2px 7px #30030e;font-size:clamp(23px,5vw,34px)}
+.countdown>*{position:relative}
+.countdownNames{font-size:27px;color:#ffe4a2;text-shadow:0 2px 8px #30030e}
+.timer{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;width:100%;max-width:480px;margin:18px auto}
+.timeBox{background:rgba(255,241,211,.94);color:#681d35;border:1px solid #e3c078;padding:12px 3px}
+.timeBox strong{display:block;font-size:clamp(22px,5vw,34px)}
+.timeBox span{font-size:12px}
+.countdownDate{color:#ffe6b0;text-shadow:0 2px 5px #390512}
 @media(max-width:500px){
- .section{margin:25px 35px}
+ .section{margin:25px 34px}
  .grid{grid-template-columns:1fr 1fr}
- .wedding-border{width:27px}
- .border-flower{font-size:16px}
- .border-shehnai{transform:scale(.75) rotate(-28deg)}
- .border-dhol{transform:scale(.75)}
- .left-border{left:5px}
- .right-border{right:5px}
+ .wedding-border{width:25px}
+ .border-flower{font-size:14px}
+ .border-shehnai{transform:scale(.7) rotate(-28deg)}
+ .border-dhol{transform:scale(.7)}
+ .countdown{margin:25px 32px;padding:25px 8px;min-height:300px}
+ .timeBox{padding:10px 1px}
+ .timeBox span{font-size:10px}
 }
 </style>
 </head>
-
 <body>
 
-<!-- Rose Gold petals -->
 <div id="petalLayer"></div>
 
-<!-- Wedding border: stays visible on all pages -->
+<!-- Wedding border on every page -->
 <div class="wedding-border left-border">
- <span class="border-flower">✿</span>
- <div class="border-shehnai"></div>
- <div class="border-dhol"></div>
- <span class="border-flower">❋</span>
- <div class="border-shehnai"></div>
- <div class="border-dhol"></div>
- <span class="border-flower">✿</span>
- <div class="border-shehnai"></div>
- <div class="border-dhol"></div>
+ <span class="border-flower">✿</span><div class="border-shehnai"></div><div class="border-dhol"></div>
+ <span class="border-flower">❋</span><div class="border-shehnai"></div><div class="border-dhol"></div>
+ <span class="border-flower">✿</span><div class="border-shehnai"></div><div class="border-dhol"></div>
  <span class="border-flower">❋</span>
 </div>
-
 <div class="wedding-border right-border">
- <span class="border-flower">✿</span>
- <div class="border-shehnai"></div>
- <div class="border-dhol"></div>
- <span class="border-flower">❋</span>
- <div class="border-shehnai"></div>
- <div class="border-dhol"></div>
- <span class="border-flower">✿</span>
- <div class="border-shehnai"></div>
- <div class="border-dhol"></div>
+ <span class="border-flower">✿</span><div class="border-shehnai"></div><div class="border-dhol"></div>
+ <span class="border-flower">❋</span><div class="border-shehnai"></div><div class="border-dhol"></div>
+ <span class="border-flower">✿</span><div class="border-shehnai"></div><div class="border-dhol"></div>
  <span class="border-flower">❋</span>
 </div>
 
@@ -203,18 +94,15 @@ footer{padding:35px;color:#f3dca7}
   <p class="gold">सस्नेह निमंत्रण</p>
   <h2 style="color:#f3d58b">भाविका & महेश</h2>
   <div class="scratch">
-   <div style="padding:55px 5px">
-    <h2>शुभविवाह</h2>
-    १९ डिसेंबर २०२६
-   </div>
+   <div style="padding:55px 5px"><h2>शुभविवाह</h2>१९ डिसेंबर २०२६</div>
    <canvas id="canvas"></canvas>
   </div>
   <p class="small">बोटाने सोनेरी आवरण Scratch करा</p>
  </div>
 </div>
 
-<!-- Song file in repository root: makhmali.mp3 -->
-<audio id="song" src="./makhmali.mp3" preload="auto" loop playsinline></audio>
+<!-- Makhmali song: Raw GitHub link -->
+<audio id="song" src="https://raw.githubusercontent.com/vj7157/Bhavika-Mahesh-/main/makhmali.mp3" preload="auto" loop playsinline></audio>
 
 <!-- Main cover -->
 <div id="mainPage">
@@ -227,6 +115,18 @@ footer{padding:35px;color:#f3dca7}
   <div class="line"></div>
   <p>शनिवार, १९ डिसेंबर २०२६<br>सायंकाळी ६:०५ वाजता</p>
   <button onclick="openInvitation()">VIEW INVITATION</button>
+ </section>
+
+ <section class="countdown">
+  <h2>शुभविवाह सोहळ्यासाठी उलटगणती</h2>
+  <div class="countdownNames">भाविका ❤️ महेश</div>
+  <div class="timer">
+   <div class="timeBox"><strong id="days">00</strong><span>दिवस</span></div>
+   <div class="timeBox"><strong id="hours">00</strong><span>तास</span></div>
+   <div class="timeBox"><strong id="minutes">00</strong><span>मिनिटे</span></div>
+   <div class="timeBox"><strong id="seconds">00</strong><span>सेकंद</span></div>
+  </div>
+  <div class="countdownDate">१९ डिसेंबर २०२६ | सायंकाळी ६:०५</div>
  </section>
 </div>
 
@@ -251,11 +151,7 @@ footer{padding:35px;color:#f3dca7}
     यांचा कनिष्ठ पुत्र
    </div>
   </div>
-  <p>
-   श्री. वसंत कृष्णा भोसले<br>
-   व सौ. सुलोचना वसंत भोसले<br>
-   यांच्या आशीर्वादाने
-  </p>
+  <p>श्री. वसंत कृष्णा भोसले<br>व सौ. सुलोचना वसंत भोसले<br>यांच्या आशीर्वादाने</p>
  </section>
 
  <section class="section">
@@ -273,22 +169,12 @@ footer{padding:35px;color:#f3dca7}
 
  <section class="section card">
   <h2>हळदी समारंभाचे ठिकाण</h2>
-  <p>
-   छत्रपती शिवाजी महाराज चौक<br>
-   कुळगाव, बदलापूर (पूर्व), जि. ठाणे
-  </p>
+  <p>छत्रपती शिवाजी महाराज चौक<br>कुळगाव, बदलापूर (पूर्व), जि. ठाणे</p>
   <div class="line"></div>
   <h2>विवाहस्थळ</h2>
   <h3>मुंडे माऊंट व्ह्यू लॉन - 1</h3>
-  <p>
-   S. No. 38, 1/2, कासगाव व्हिलेज,<br>
-   बदलापूर-कर्जत रोड,<br>
-   बदलापूर (पूर्व)
-  </p>
-  <a target="_blank" rel="noopener"
-   href="https://www.google.com/maps/search/?api=1&query=Munde+Mount+View+Lawn+Badlapur">
-   <button>GET DIRECTIONS</button>
-  </a>
+  <p>S. No. 38, 1/2, कासगाव व्हिलेज,<br>बदलापूर-कर्जत रोड,<br>बदलापूर (पूर्व)</p>
+  <a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Munde+Mount+View+Lawn+Badlapur"><button>GET DIRECTIONS</button></a>
  </section>
 
  <section class="section card">
@@ -298,14 +184,12 @@ footer{padding:35px;color:#f3dca7}
   <h2>भाविका & महेश</h2>
   <p>आपल्या शुभाशीर्वादाची अपेक्षा</p>
  </section>
-
  <footer>॥ शुभमंगल सावधान ॥</footer>
 </div>
 
 <script>
 /* Rose Gold petals */
 const petalLayer=document.getElementById("petalLayer");
-
 function createPetal(){
  const p=document.createElement("span");
  p.className="petal";
@@ -319,7 +203,24 @@ function createPetal(){
 }
 setInterval(createPetal,450);
 
-/* Scratch canvas */
+/* Countdown */
+const weddingDate=new Date("2026-12-19T18:05:00+05:30").getTime();
+function updateCountdown(){
+ let distance=Math.max(0,weddingDate-Date.now());
+ const vals=[
+  Math.floor(distance/86400000),
+  Math.floor((distance%86400000)/3600000),
+  Math.floor((distance%3600000)/60000),
+  Math.floor((distance%60000)/1000)
+ ];
+ ["days","hours","minutes","seconds"].forEach((id,i)=>{
+  document.getElementById(id).textContent=String(vals[i]).padStart(2,"0");
+ });
+}
+updateCountdown();
+setInterval(updateCountdown,1000);
+
+/* Scratch card */
 const canvas=document.getElementById("canvas");
 const ctx=canvas.getContext("2d");
 const scratchScreen=document.getElementById("scratchScreen");
@@ -337,20 +238,18 @@ function setup(){
  canvas.width=r.width*d;
  canvas.height=r.height*d;
  ctx.setTransform(d,0,0,d,0,0);
-
  const g=ctx.createLinearGradient(0,0,r.width,r.height);
  g.addColorStop(0,"#f8e8bd");
  g.addColorStop(1,"#bd9149");
  ctx.fillStyle=g;
  ctx.fillRect(0,0,r.width,r.height);
-
  ctx.fillStyle="#70451d";
  ctx.textAlign="center";
  ctx.font="16px Georgia";
  ctx.fillText("SCRATCH HERE",r.width/2,r.height/2);
 }
 
-/* Play song directly from the scratch touch */
+/* Start song on scratch interaction */
 function startSong(){
  if(audioStarted)return;
  audioStarted=true;
@@ -358,37 +257,30 @@ function startSong(){
   audioStarted=false;
  });
 }
-
 function scratch(e){
  if(!drawing||scratchFinished)return;
  const r=canvas.getBoundingClientRect();
-
  ctx.globalCompositeOperation="destination-out";
  ctx.beginPath();
  ctx.arc(e.clientX-r.left,e.clientY-r.top,25,0,Math.PI*2);
  ctx.fill();
-
  startSong();
  checkScratch();
 }
-
 function checkScratch(){
  const data=ctx.getImageData(0,0,canvas.width,canvas.height).data;
  let clear=0,total=0;
-
  for(let i=3;i<data.length;i+=32){
   total++;
   if(data[i]===0)clear++;
  }
-
- if(total>0 && clear/total>.38){
+ if(total>0&&clear/total>.38){
   scratchFinished=true;
   scratchScreen.style.display="none";
   mainPage.style.display="block";
   window.scrollTo(0,0);
  }
 }
-
 canvas.addEventListener("pointerdown",e=>{
  if(scratchFinished)return;
  drawing=true;
@@ -400,15 +292,12 @@ canvas.addEventListener("pointermove",scratch);
 canvas.addEventListener("pointerup",()=>drawing=false);
 canvas.addEventListener("pointercancel",()=>drawing=false);
 
-/* Invitation page only */
 function openInvitation(){
  mainPage.style.display="none";
  invitationPage.style.display="block";
  window.scrollTo(0,0);
 }
-
 window.addEventListener("load",setup);
 </script>
-
 </body>
 </html>
